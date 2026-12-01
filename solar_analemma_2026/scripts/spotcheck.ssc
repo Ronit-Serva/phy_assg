@@ -1,0 +1,45 @@
+/*
+ * spotcheck.ssc
+ * ---------------------------------------------------------------------------
+ * Independent verification of eight randomly selected observations.
+ * Unlike the main collector, which advances time with absolute Julian Days,
+ * this script uses core.setDate("<ISO local time>", "local") and lets
+ * Stellarium perform the IST -> UT conversion itself.  The returned local and
+ * UTC strings are recorded so the +05:30 offset can be checked directly.
+ */
+
+var OBS = [
+    { d: "2026-02-15", t: "12:00:00" },
+    { d: "2026-05-01", t: "14:00:00" },
+    { d: "2026-07-12", t: "12:00:00" },
+    { d: "2026-12-30", t: "14:00:00" },
+    { d: "2026-07-15", t: "14:00:00" },
+    { d: "2026-09-04", t: "14:00:00" },
+    { d: "2026-11-27", t: "12:00:00" },
+    { d: "2026-02-09", t: "12:00:00" }
+];
+
+core.resetOutput();
+core.setTimeRate(0);
+core.setObserverLocation(77.2315, 28.652, 216, 0, "Delhi, Delhi, India", "Earth");
+core.setTimezone("Asia/Kolkata", 1);
+core.wait(1.0);
+
+core.output("Date,Time,Local_After,UTC_After,Altitude_deg,Azimuth_deg,RA,Declination_deg");
+
+for (var i = 0; i < OBS.length; i++) {
+    core.setDate(OBS[i].d + "T" + OBS[i].t, "local");
+    core.wait(0.60);
+    var info = core.getObjectInfo("Sun");
+    core.output(
+        OBS[i].d + "," + OBS[i].t + "," +
+        core.getDate("local") + "," + core.getDate("utc") + "," +
+        Number(info["altitude"]).toFixed(6) + "," +
+        Number(info["azimuth"]).toFixed(6) + "," +
+        Number(info["ra"]).toFixed(6) + "," +
+        Number(info["dec"]).toFixed(6)
+    );
+}
+
+core.saveOutputAs("spotcheck_stellarium.csv");
+core.quitStellarium();

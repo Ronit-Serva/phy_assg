@@ -1,0 +1,256 @@
+/*
+ * sun_positions_2026.ssc
+ * ---------------------------------------------------------------------------
+ * Apparent position of the Sun from Delhi, India, throughout 2026
+ * at 12:00:00 and 14:00:00 India Standard Time (Asia/Kolkata, UTC+05:30).
+ *
+ * Observer : Delhi, Delhi, India
+ *            28.652 N, 77.2315 E, 216 m, planet Earth
+ * Dates    : 2026-01-01, +3 days ... 2026-12-30, plus 2026-12-31
+ *            123 distinct dates; 2 independent times per date = 246 rows
+ * Output   : raw_sun_positions_2026.csv  (246 rows)
+ *            sun_metadata.txt
+ *            sun_status.txt (only after a complete, error-free run)
+ *
+ * Method
+ * ------
+ * Every observation instant is converted from IST to an absolute Julian Day
+ * (UT) using the standard Gregorian JD formula.  The IST->UT conversion is
+ * explicit (UTC = IST - 5.5 h), so 12:00 and 14:00 cannot be mistaken for
+ * UTC.  core.setJDay() is applied, the clock is frozen, and core.wait()
+ * lets Stellarium rebuild its coordinate matrices before getObjectInfo().
+ *
+ * Stellarium 26.3 returns (verified by probe):
+ *   altitude / azimuth            apparent (refracted) horizontal coordinates
+ *   altitude-geometric / ...      geometric horizontal coordinates
+ *   ra / dec                      apparent equatorial coordinates of date, deg
+ *   raJ2000 / decJ2000            J2000 equatorial coordinates, deg
+ *   ecliptic-obliquity            true obliquity of the ecliptic, deg
+ *   above-horizon                 boolean
+ * There is NO direct ecliptic-longitude field, so the apparent ecliptic
+ * longitude is derived from the apparent RA/Dec of date and the true
+ * obliquity using the standard spherical transformation:
+ *   lambda = atan2(sin(a)cos(e) + tan(d)sin(e), cos(a))
+ * Azimuth convention: N = 0 deg, E = 90 deg, S = 180 deg, W = 270 deg.
+ */
+
+var LATITUDE_DEG  = 28.652;
+var LONGITUDE_DEG = 77.2315;
+var ELEVATION_M   = 216;
+var TIMEZONE      = "Asia/Kolkata";
+var UTC_OFFSET_H  = 5.5;              // fixed, India has no DST
+var LOCATION_NAME = "Delhi, Delhi, India";
+
+var START_YEAR  = 2026;
+var START_MONTH = 1;
+var START_DAY   = 1;
+var REGULAR_DATES = 122;              // 2026-01-01 .. 2026-12-30 inclusive
+var INTERVAL_DAYS = 3;
+var FINAL_YEAR  = 2026;
+var FINAL_MONTH = 12;
+var FINAL_DAY   = 31;
+
+var OBS_TIMES = [
+    { label: "12:00:00", istHours: 12.0 },
+    { label: "14:00:00", istHours: 14.0 }
+];
+
+var OUTPUT_RAW    = "raw_sun_positions_2026.csv";
+var OUTPUT_META   = "sun_metadata.txt";
+var OUTPUT_STATUS = "sun_status.txt";
+
+var fatal = false;
+var errorMessage = "";
+var rowCount = 0;
+
+function pad2(n) { return (n < 10 ? "0" : "") + n; }
+function isoDate(y, m, d) { return y + "-" + pad2(m) + "-" + pad2(d); }
+
+function isLeapYear(y) {
+    return ((y % 4 === 0) && (y % 100 !== 0)) || (y % 400 === 0);
+}
+
+function daysInMonth(y, m) {
+    var lengths = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    if (m === 2 && isLeapYear(y)) { return 29; }
+    return lengths[m - 1];
+}
+
+/* Gregorian calendar date + UT decimal hour -> Julian Day (UT). */
+function julianDay(y, m, d, utHours) {
+    var yy = y, mm = m;
+    if (mm <= 2) { yy = yy - 1; mm = mm + 12; }
+    var A = Math.floor(yy / 100);
+    var B = 2 - A + Math.floor(A / 4);
+    return Math.floor(365.25 * (yy + 4716)) +
+           Math.floor(30.6001 * (mm + 1)) +
+           d + B - 1524.5 + utHours / 24.0;
+}
+
+function fmt(v) { return Number(v).toFixed(6); }
+function boolText(v) {
+    return (v === true || v === "true" || v === 1) ? "true" : "false";
+}
+function fail(message) {
+    fatal = true;
+    errorMessage = message;
+}
+
+/* Apparent ecliptic longitude (deg) from apparent RA/Dec of date (deg). */
+function eclipticLongitude(raDeg, decDeg, oblDeg) {
+    var a = raDeg * Math.PI / 180.0;
+    var d = decDeg * Math.PI / 180.0;
+    var e = oblDeg * Math.PI / 180.0;
+    var y = Math.sin(a) * Math.cos(e) + Math.tan(d) * Math.sin(e);
+    var x = Math.cos(a);
+    var lon = Math.atan2(y, x) * 180.0 / Math.PI;
+    if (lon < 0) { lon = lon + 360.0; }
+    return lon;
+}
+
+function processDate(y, m, d) {
+    if (fatal) { return; }
+    var dateText = isoDate(y, m, d);
+
+    for (var t = 0; t < OBS_TIMES.length; t++) {
+        if (fatal) { return; }
+
+        var timeText = OBS_TIMES[t].label;
+        var utHours = OBS_TIMES[t].istHours - UTC_OFFSET_H;   // 06:30 / 08:30 UT
+        var jd = julianDay(y, m, d, utHours);
+
+        core.setJDay(jd);
+        core.wait(0.30);      // rebuild sky-transform matrices
+
+        var info = core.getObjectInfo("Sun");
+        if (!info || String(info["found"]) !== "true") {
+            fail("Sun not found at " + dateText + " " + timeText);
+            return;
+        }
+
+        var alt = Number(info["altitude"]);
+        var az  = Number(info["azimuth"]);
+        var altG = Number(info["altitude-geometric"]);
+        var azG  = Number(info["azimuth-geometric"]);
+        var ra   = Number(info["ra"]);
+        var dec  = Number(info["dec"]);
+        var obl  = Number(info["ecliptic-obliquity"]);
+
+        if (isNaN(alt) || isNaN(az) || isNaN(ra) || isNaN(dec) || isNaN(obl)) {
+            fail("Non-numeric Sun coordinates at " + dateText + " " + timeText);
+            return;
+        }
+        if (alt < -90 || alt > 90 || az < 0 || az > 360) {
+            fail("Out-of-range coordinates at " + dateText + " " + timeText +
+                 ": alt=" + alt + " az=" + az);
+            return;
+        }
+
+        var lon = eclipticLongitude(ra, dec, obl);
+
+        core.output(
+            dateText + "," +
+            timeText + "," +
+            jd.toFixed(9) + "," +
+            fmt(alt) + "," +
+            fmt(az) + "," +
+            fmt(ra) + "," +
+            fmt(dec) + "," +
+            fmt(lon) + "," +
+            boolText(info["above-horizon"]) + "," +
+            fmt(altG) + "," +
+            fmt(azG) + "," +
+            fmt(obl)
+        );
+        rowCount = rowCount + 1;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Start                                                              */
+/* ------------------------------------------------------------------ */
+
+core.resetOutput();
+core.setTimeRate(0);
+core.setObserverLocation(LONGITUDE_DEG, LATITUDE_DEG, ELEVATION_M, 0,
+                         LOCATION_NAME, "Earth");
+core.setTimezone(TIMEZONE, 1);
+core.wait(1.0);
+
+var loc = core.getObserverLocationInfo();
+
+if (String(loc["planet"]) !== "Earth") {
+    fail("Observing planet is '" + loc["planet"] + "', expected Earth");
+}
+if (Math.abs(Number(loc["latitude"]) - LATITUDE_DEG) > 0.001 ||
+    Math.abs(Number(loc["longitude"]) - LONGITUDE_DEG) > 0.001) {
+    fail("Observer location did not apply correctly: " +
+         loc["latitude"] + ", " + loc["longitude"]);
+}
+if (String(loc["timezone"]) !== TIMEZONE) {
+    fail("Time zone is '" + loc["timezone"] + "', expected " + TIMEZONE);
+}
+
+/* Metadata */
+core.resetOutput();
+core.output("Object: Sun");
+core.output("Location: " + String(loc["location"]));
+core.output("Latitude_deg: " + String(loc["latitude"]));
+core.output("Longitude_deg: " + String(loc["longitude"]));
+core.output("Elevation_m: " + String(loc["altitude"]));
+core.output("Timezone: " + String(loc["timezone"]));
+core.output("Planet: " + String(loc["planet"]));
+core.output("UTC_Offset_hours: " + UTC_OFFSET_H);
+core.output("Start_Date: 2026-01-01");
+core.output("End_Date: 2026-12-31");
+core.output("Regular_Interval_Days: " + INTERVAL_DAYS);
+core.output("Observation_Times_IST: 12:00:00, 14:00:00");
+core.output("Expected_Rows: " + (REGULAR_DATES * 2 + 2));
+core.output("Ecliptic_Longitude: derived from apparent RA/Dec of date + true obliquity");
+core.saveOutputAs(OUTPUT_META);
+
+/* CSV */
+core.resetOutput();
+core.output("Date,Time,JD,Altitude_deg,Azimuth_deg,RA,Declination_deg," +
+            "Ecliptic_Lon_deg,Above_Horizon,Altitude_geometric_deg," +
+            "Azimuth_geometric_deg,Obliquity_deg");
+
+var y = START_YEAR, m = START_MONTH, d = START_DAY;
+
+for (var i = 0; i < REGULAR_DATES; i++) {
+    processDate(y, m, d);
+    if (fatal) { break; }
+    for (var k = 0; k < INTERVAL_DAYS; k++) {
+        d = d + 1;
+        if (d > daysInMonth(y, m)) {
+            d = 1;
+            m = m + 1;
+            if (m > 12) { m = 1; y = y + 1; }
+        }
+    }
+}
+
+if (!fatal) { processDate(FINAL_YEAR, FINAL_MONTH, FINAL_DAY); }
+
+if (fatal) {
+    core.resetOutput();
+    core.output("FATAL: " + errorMessage);
+    core.output("Rows written before failure: " + rowCount);
+    core.saveOutputAs("sun_ERROR.txt");
+} else {
+    core.saveOutputAs(OUTPUT_RAW);
+    core.resetOutput();
+    core.output("STATUS: OK");
+    core.output("Object: Sun");
+    core.output("Rows: " + rowCount);
+    core.output("Expected rows: " + (REGULAR_DATES * 2 + 2));
+    core.output("Location: " + String(loc["location"]));
+    core.output("Latitude_deg: " + String(loc["latitude"]));
+    core.output("Longitude_deg: " + String(loc["longitude"]));
+    core.output("Elevation_m: " + String(loc["altitude"]));
+    core.output("Timezone: " + String(loc["timezone"]));
+    core.output("Planet: " + String(loc["planet"]));
+    core.saveOutputAs(OUTPUT_STATUS);
+}
+
+core.quitStellarium();

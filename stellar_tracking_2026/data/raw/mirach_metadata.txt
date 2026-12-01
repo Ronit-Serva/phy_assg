@@ -1,0 +1,18 @@
+Object: Mirach
+Resolved_Name: HIP 5447
+Object_Type: Star
+Constellation: Andromeda (Beta Andromedae)
+RAJ2000_deg: 17.439170
+DecJ2000_deg: 35.623043
+Location: Delhi, Delhi, India
+Latitude_deg: 28.652000427246094
+Longitude_deg: 77.23149871826172
+Elevation_m: 216
+Timezone: Asia/Kolkata
+Planet: Earth
+UTC_Offset_hours: 5.5
+Start_Date: 2026-01-01
+End_Date: 2026-12-31
+Regular_Interval_Days: 3
+Observation_Times: 20:00:00, 22:00:00
+Expected_Rows: 246

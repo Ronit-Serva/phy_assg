@@ -1,0 +1,57 @@
+// API probe for Sun observation, Stellarium 26.3
+var LAT = 28.652, LON = 77.2315, ELEV = 216.0;
+
+function julianDay(y, m, d, utcHours) {
+    var yy = y, mm = m;
+    if (mm <= 2) { yy = yy - 1; mm = mm + 12; }
+    var A = Math.floor(yy / 100);
+    var B = 2 - A + Math.floor(A / 4);
+    return Math.floor(365.25 * (yy + 4716)) + Math.floor(30.6001 * (mm + 1)) +
+           d + B - 1524.5 + utcHours / 24.0;
+}
+
+core.resetOutput();
+core.setTimeRate(0);
+core.setObserverLocation(LON, LAT, ELEV, 0, "Delhi, Delhi, India", "Earth");
+core.setTimezone("Asia/Kolkata", 1);
+core.wait(1.0);
+
+var loc = core.getObserverLocationInfo();
+core.output("LOC_JSON_START");
+core.output("location=" + loc["location"]);
+core.output("latitude=" + loc["latitude"]);
+core.output("longitude=" + loc["longitude"]);
+core.output("altitude=" + loc["altitude"]);
+core.output("timezone=" + loc["timezone"]);
+core.output("planet=" + loc["planet"]);
+core.output("LOC_JSON_END");
+
+var jd = julianDay(2026, 6, 21, 6.5);   // 12:00 IST
+core.output("TARGET_JD=" + jd.toFixed(9));
+core.setJDay(jd);
+core.wait(0.8);
+core.output("AFTER_SETJD_JD=" + core.getJDay().toFixed(9));
+core.output("AFTER_SETJD_LOCAL=" + core.getDate("local"));
+core.output("AFTER_SETJD_UTC=" + core.getDate("utc"));
+
+var info = core.getObjectInfo("Sun");
+core.output("SUN_FOUND=" + info["found"]);
+core.output("SUN_NAME=" + info["name"]);
+core.output("SUN_TYPE=" + info["type"]);
+core.output("SUN_KEYS_START");
+for (var k in info) {
+    core.output(k + "=" + info[k]);
+}
+core.output("SUN_KEYS_END");
+
+// Absolute local-time parse test (independent of JDay path)
+core.setDate("2026-03-20T12:00:00", "local");
+core.wait(0.8);
+core.output("SETDATE_LOCAL_LOCAL=" + core.getDate("local"));
+core.output("SETDATE_LOCAL_UTC=" + core.getDate("utc"));
+core.output("SETDATE_LOCAL_JD=" + core.getJDay().toFixed(9));
+var info2 = core.getObjectInfo("Sun");
+core.output("SETDATE_SUN=" + info2["altitude"] + "," + info2["azimuth"]);
+
+core.saveOutputAs("probe_output.txt");
+core.quitStellarium();

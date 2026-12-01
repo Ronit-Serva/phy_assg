@@ -1,0 +1,182 @@
+[     0.149][WARN] Could not find the Qt platform plugin "wayland" in ""
+[     0.470][INFO] StelFileMgr found install location "/tmp/.mount_StellatYxlBD/usr/bin/../share/stellarium"
+[     0.473][INFO]  -------------------------------------------------------------
+[     0.473][INFO] [ This is Stellarium 26.3 (v26.3.0) - https://stellarium.org/ ]
+[     0.473][INFO] [ Copyright (C) 2000-2026 Stellarium Developers               ]
+[     0.473][INFO]  -------------------------------------------------------------
+[     0.473][INFO] 2026-11-26T17:23:22
+[     0.473][INFO] Operating System: Fedora Linux 44 (KDE Plasma Desktop Edition)
+[     0.473][INFO] Platform: xcb
+[     0.473][INFO] Compiled using GNU 11.4.0
+[     0.473][INFO] Qt runtime version: 6.2.4
+[     0.473][INFO] Qt compilation version: 6.2.4
+[     0.473][INFO] Build ABI: x86_64-little_endian-lp64
+[     0.473][INFO] Addressing mode: 64-bit
+[     0.473][INFO] CPU architecture: x86_64
+[     0.473][INFO] CPU name: AMD Ryzen 9 9950X 16-Core Processor
+[     0.473][INFO] CPU maximum speed: 5756 MHz
+[     0.473][INFO] CPU logical cores: 32
+[     0.473][INFO] Total physical memory: 31174 MB
+[     0.473][INFO] Total virtual memory: 39366 MB
+[     0.473][INFO] Writing log file to: /tmp/stellarium_tracking_run/log.txt
+[     0.473][INFO] File search paths:
+[     0.473][INFO] - [0]: /tmp/stellarium_tracking_run
+[     0.473][INFO] - [1]: /tmp/.mount_StellatYxlBD/usr/bin/../share/stellarium
+[     0.498][INFO] Config file: /tmp/stellarium_tracking_run/config.ini
+[     0.505][INFO] OpenGL module type: desktop OpenGL
+[     0.505][WARN] Warning: Setting a new default format with a different version or profile after the global shared context is created may cause issues with context sharing.
+[     0.585][INFO] System language (ISO 639 / ISO 3166): en_IN
+[     0.676][INFO] OpenGL module type: desktop OpenGL
+[     0.735][INFO] OpenGL supported version:  "4.6 (Core Profile) Mesa 26.2.3"
+[     0.735][INFO] Current Format:  QSurfaceFormat(version 4.6, options QFlags<QSurfaceFormat::FormatOption>(), depthBufferSize 24, redBufferSize 8, greenBufferSize 8, blueBufferSize 8, alphaBufferSize 0, stencilBufferSize 8, samples 0, swapBehavior QSurfaceFormat::DefaultSwapBehavior, swapInterval 1, colorSpace QColorSpace(), profile  QSurfaceFormat::CoreProfile)
+[     0.735][INFO] Initializing StelMainView
+[     0.735][INFO] Luminance textures are not supported
+[     0.737][INFO] Running in High Graphics Mode
+[     0.737][INFO] Maximum texture anisotropy: 16
+[     0.737][INFO] Maximum 2D texture size: 16384
+[     0.747][INFO] Detected: OpenGL 4.6
+[     0.747][INFO] Driver version string: 4.6 (Core Profile) Mesa 26.2.3
+[     0.747][INFO] GL vendor: AMD
+[     0.747][INFO] GL renderer: AMD Ryzen 9 9950X 16-Core Processor (radeonsi, raphael_mendocino, ACO, DRM 3.64, 7.2.7-200.fc44.x86_64)
+[     0.747][INFO] GL Shading Language version: 4.60
+[     0.747][INFO] Mesa version number detected: 26.2
+[     0.747][INFO] Mesa version is fine, we should not see a graphics problem.
+[     0.747][INFO] GLSL Version Number detected: 4.6
+[     0.747][INFO] GLSL version is fine, we should not see a graphics problem.
+[     0.755][INFO] Vertex Array Objects are supported
+[     0.755][INFO] Initial high-DPI scaling factor: 1
+[     0.844][INFO] Application language: en_IN
+[     0.848][INFO] Sky language: en_IN
+[     0.854][INFO] Planetary features language: en_IN
+[     0.855][INFO] Scripts language: en_IN
+[     0.857][WARN] Empty translation file for language  "en_IN" in section "stellarium-skycultures-descriptions"
+[     0.857][INFO] Sky culture description language: en_IN
+[     0.882][INFO] Cache directory: /home/ronit/.cache/stellarium/stellarium
+[     1.218][INFO] Loaded 252 countries
+[     1.219][INFO] Loaded 193 regions
+[     1.415][WARN] No valid QPositionInfoSource. Old IP queries should still work.
+[     1.442][INFO] Loading Solar System data (1: planets and moons) ...
+[     1.447][INFO] Loading from: /tmp/.mount_StellatYxlBD/usr/bin/../share/stellarium/data/ssystem_major.ini
+[     2.186][INFO] Loaded 83 Solar System bodies from  /tmp/.mount_StellatYxlBD/usr/bin/../share/stellarium/data/ssystem_major.ini
+[     2.186][INFO] Solar System now has 83 entries.
+[     2.187][INFO] Loading Solar System data (2: minor bodies) ...
+[     2.187][INFO] Loading from: /tmp/stellarium_tracking_run/data/ssystem_minor.ini
+[     2.201][WARN] Minor body  (152637) has incomplete data (missing iau_designation or minor_planet_number) in /tmp/stellarium_tracking_run/data/ssystem_minor.ini section 152637(152637)
+[     2.201][WARN] Minor body  (66146) has incomplete data (missing iau_designation or minor_planet_number) in /tmp/stellarium_tracking_run/data/ssystem_minor.ini section 66146(66146)
+[     2.211][WARN] minor body  "(66146)" has no IAU code in section  "66146(66146)"
+[     2.217][INFO] libpng warning: iCCP: profile 'icc': 'GRAY': Gray color space not permitted on RGB PNG
+[     2.233][WARN] minor body  "(152637)" has no IAU code in section  "152637(152637)"
+[     2.236][INFO] Loaded 477 Solar System bodies from  /tmp/stellarium_tracking_run/data/ssystem_minor.ini
+[     2.236][INFO] Solar System now has 560 entries.
+[     2.237][INFO] File ssystem_minor.ini is loaded successfully...
+[     2.245][INFO] ExtendedElements: loaded epoch tables for 4 asteroids from "/tmp/.mount_StellatYxlBD/usr/bin/../share/stellarium/data/asteroid_elements.json" ( 0 not matched in ssystem_minor.ini)
+[     2.248][INFO] SolarSystem: We have configured 0 threads (plus main thread) for computePositions().
+[     2.322][INFO] libpng warning: iCCP: profile 'ICC profile': 'RGB ': RGB color space not permitted on grayscale PNG
+[     2.340][INFO] Loading star data ...
+[     2.349][INFO] Loading star catalog: /tmp/.mount_StellatYxlBD/usr/bin/../share/stellarium/stars/hip_gaia3/stars_0_0v0_21.cat - 0_0v0_21; 5046 entries
+[     2.354][INFO] Loading star catalog: /tmp/.mount_StellatYxlBD/usr/bin/../share/stellarium/stars/hip_gaia3/stars_1_0v0_16.cat - 1_0v0_16; 21612 entries
+[     2.359][INFO] Loading star catalog: /tmp/.mount_StellatYxlBD/usr/bin/../share/stellarium/stars/hip_gaia3/stars_2_0v0_17.cat - 2_0v0_17; 141738 entries
+[     2.364][INFO] Loading star catalog: /tmp/.mount_StellatYxlBD/usr/bin/../share/stellarium/stars/hip_gaia3/stars_3_0v0_10.cat - 3_0v0_10; 418129 entries
+[     5.176][INFO] Finished loading star catalogue data, max_geodesic_level: 3
+[     5.176][INFO] Loading scientific star designations from /tmp/.mount_StellatYxlBD/usr/bin/../share/stellarium/stars/hip_gaia3/name.fab
+[     5.182][INFO] Loaded 5060 / 5060 scientific designations
+[     5.182][INFO] Loading scientific star designations from /tmp/.mount_StellatYxlBD/usr/bin/../share/stellarium/stars/hip_gaia3/extra_name.fab
+[     5.200][INFO] Loaded 26200 / 26200 scientific designations
+[     5.201][INFO] Loading variable stars data from /tmp/.mount_StellatYxlBD/usr/bin/../share/stellarium/stars/hip_gaia3/gcvs.cat
+[     5.205][INFO] [...] GCVS 5.1-20260720
+[     5.336][INFO] Loaded 49992 / 49992 variable stars
+[     5.336][INFO] Loading double stars from /tmp/.mount_StellatYxlBD/usr/bin/../share/stellarium/stars/hip_gaia3/wds_hip_part.dat
+[     5.375][INFO] Loaded 22992 / 22992 double stars
+[     5.376][INFO] Loading cross-identification data from /tmp/.mount_StellatYxlBD/usr/bin/../share/stellarium/stars/hip_gaia3/cross-id.cat
+[     5.535][INFO] Loaded 327097 / 327097 cross-identification data records for stars
+[     5.535][INFO] Loading orbital parameters data for binary system from /tmp/.mount_StellatYxlBD/usr/bin/../share/stellarium/stars/hip_gaia3/binary_orbitparam.dat
+[     5.535][INFO] Loaded 15 / 15 orbital parameters data for binary system
+[     5.568][INFO] Lists of stars: 118205 HIP stars, 22992 are binaries, 6885 variable (640 Algol-type, 216 Cepheids), 316 Carbon stars, 159 Barium stars, and 220 have PM>1000mas/yr.
+[     5.793][WARN] StelCore: Invalid timezone name: ""  -- not setting timezone.
+[     5.793][INFO] navigation/preset_sky_time is a double - treating as jday: 2451514.25001
+[     5.820][INFO] Loading nomenclature for Solar system bodies ...
+[     5.899][INFO] Loaded 16085 / 16121 items of planetary surface nomenclature
+[     5.899][INFO] Cannot find these planetary objects to assign nomenclature items: Arrokoth, Dactyl, Didymos, Dimorphos, Dinkinesh, Donaldjohanson
+[     5.912][INFO] Loading DSO data ...
+[     6.043][INFO] [...] Stellarium DSO Catalog, version 3.23 (standard edition)
+[     6.176][INFO] Loaded 94899 DSO records
+[     6.177][INFO] Loading DSO name data ...
+[     6.218][INFO] Loaded 1362 / 1389 DSO name records successfully
+[     6.218][WARN] No position data for 27 objects: PGC 2798, PGC 2907, PGC 23521, PGC 28759, PGC 29167, PGC 34658, PGC 42102, PGC 44750, PGC 54559, PGC 59117, PGC 59858, PGC 59953, PGC 69018, PGC 69877, PGC 73957, PGC 95597, PGC 100170, PGC 100170, PGC 119230, PGC 1000714, PGC 1436754, PGC 1694462, PGC 2822840, PGC 2826829, PGC 3098124, SNRG 194.7+00.4, SNRG 201.1+08.3
+[     6.218][INFO] Loading DSO outline data ...
+[     6.225][INFO] Loaded 100 DSO outline records successfully
+[     6.225][INFO] Loading DSO discovery data ...
+[     6.229][INFO] Loaded 183 / 183 DSO discovery records successfully
+[     6.280][INFO] Text to Speech requires Qt6.4 or higher
+[     6.289][INFO] LandscapeMgr: initialized Cache for 100 MB.
+[     6.339][INFO] Lightweight atmosphere mesh loaded:  48269 vertices, 272880 indices
+[     6.500][INFO] Loading star names from /tmp/.mount_StellatYxlBD/usr/bin/../share/stellarium/skycultures/common_star_names.fab
+[     6.502][INFO] Loaded 411 / 411 common star names
+[     6.518][INFO] Loaded 88 / 88 constellation records successfully for culture modern
+[     6.520][INFO] Loading constellation boundary data ... 
+[     6.521][INFO] Loaded 781 constellation boundary segments
+[     6.532][WARN] Possible error in asterism "TA4": can't find star Gaia DR3 1233876351043694464... skipping asterism, please install more star catalogs
+[     6.532][WARN] Possible error in asterism "TA6": can't find star Gaia DR3 2569872520258433152... skipping asterism, please install more star catalogs
+[     6.532][WARN] Possible error in asterism "TA9": can't find star Gaia DR3 3530241707454156544... skipping asterism, please install more star catalogs
+[     6.532][WARN] Possible error in asterism "TA12": can't find star Gaia DR3 4472807013960674944... skipping asterism, please install more star catalogs
+[     6.532][INFO] Loaded 88 / 92 asterism records successfully for culture modern
+[     6.776][INFO] Initializing basic GL shaders... 
+[     6.776][INFO] Creating GUI ...
+[     7.174][INFO] Loading style file: :/graphicGui/normalStyle.css
+[     7.239][INFO] Loaded plugin "Exoplanets"
+[     7.302][INFO] [Exoplanets] Version of the format of the catalog: 1
+[     7.312][INFO] [Exoplanets] loading catalog file: /tmp/stellarium_tracking_run/modules/Exoplanets/exoplanets.json
+[     7.890][INFO] Got location "Delhi, Delhi, India (28.652, 77.2315; Asia/Kolkata)" for IP "43.249.54.234"
+[     7.946][INFO] Loaded plugin "MeteorShowers"
+[     7.970][INFO] [MeteorShowersMgr] Loading catalog file: /tmp/stellarium_tracking_run/modules/MeteorShowers/MeteorShowers.json
+[     7.971][INFO] [MeteorShowersMgr] Version of the format of the catalog: 2
+[     7.972][INFO] Loaded plugin "Novae"
+[     7.972][INFO] [Novae] version of the catalog: 1
+[     7.973][INFO] [Novae] Loading catalog file: /tmp/stellarium_tracking_run/modules/Novae/novae.json
+[     7.981][INFO] Loaded plugin "Oculars"
+[     7.985][INFO] Oculars::validateAndLoadIniFile() ocular.ini exists at: /tmp/stellarium_tracking_run/modules/Oculars/ocular.ini . Checking version...
+[     7.986][INFO] Oculars::validateAndLoadIniFile() found existing ini file version 3.1
+[     8.086][INFO] Loaded plugin "Satellites"
+[     8.183][INFO] [Satellites] loading catalogue file: /tmp/stellarium_tracking_run/modules/Satellites/satellites.json
+[     8.204][WARN] Satellite has invalid orbit: "ISAT" "43879"
+[     8.224][INFO] Loaded plugin "SolarSystemEditor"
+[     8.229][INFO] Using the ssystem_minor.ini file that already exists in the user directory...
+[     9.356][INFO] Loaded 895910 discovery circumstances records for minor planets...
+[     9.358][INFO] Loaded 2071 discovery circumstances records for comets...
+[     9.387][INFO] OpenGL viewport size: 1024 x 768
+[     9.387][INFO] Creating scene FBO with size 1024x768
+[     9.641][WARN] Dubious result: Landscape  "Guereins"  not calibrated. Opacity test represents mathematical horizon only.
+[    10.288][WARN] Satellite has invalid orbit: "KNACKSAT-2" "67683"
+[    10.288][WARN] Satellite has invalid orbit: "SAMSAT-IONOSPHERE (RS75S)" "61784"
+[    10.288][WARN] Satellite has invalid orbit: "SZ-21 MODULE" "66515"
+[    16.784][WARN] Satellite has invalid orbit: "RAVAN" "41849"
+[    20.424][WARN] Satellite has invalid orbit: "GLOBAL-4" "44499"
+[    22.048][WARN] Satellite has invalid orbit: "COSMOS 1743" "16719"
+[    22.833][WARN] Satellite has invalid orbit: "HORS 4 (RS82S)" "61754"
+[    30.112][WARN] Satellite has invalid orbit: "GXIBA-1" "67685"
+[    31.288][WARN] Satellite has invalid orbit: "ISON 62200" "90112"
+[    35.712][WARN] Satellite has invalid orbit: "JILIN-1 GAOFEN 3F" "46458"
+[    38.569][WARN] Satellite has invalid orbit: "HAWK-3C" "48948"
+[    39.352][WARN] Satellite has invalid orbit: "HAWK-3B" "48931"
+[    40.193][WARN] Satellite has invalid orbit: "HAWK-3A" "48957"
+[    44.616][WARN] Satellite has invalid orbit: "QIANFAN-13" "60391"
+[    45.008][WARN] Satellite has invalid orbit: "QIANFAN-15" "60393"
+[    45.008][WARN] Satellite has invalid orbit: "QIANFAN-10" "60388"
+[    45.232][WARN] Satellite has invalid orbit: "QIANFAN-4" "60382"
+[    45.401][WARN] Satellite has invalid orbit: "QIANFAN-3" "60381"
+[    46.240][WARN] Satellite has invalid orbit: "CZ-2D R/B" "28738"
+[    49.825][WARN] Satellite has invalid orbit: "FLOCK 4BE-2" "60511"
+[    50.665][WARN] Satellite has invalid orbit: "RTU MIREA 1 (RS51S)" "61785"
+[    55.872][WARN] Satellite has invalid orbit: "MESAT1" "60209"
+[    57.497][WARN] Satellite has invalid orbit: "CatSat" "60246"
+[    58.336][WARN] Satellite has invalid orbit: "STARLINK-4410" "53204"
+[    59.891][WARN] "script error: 'Generic'  @ line undefined: Error: Interrupted"
+[    59.891][WARN] Error name: "Error" message "Interrupted" fileName "undefined" lineNumber "undefined" stack ""
+[    60.071][INFO] Unloaded plugin "SolarSystemEditor"
+[    60.077][INFO] Unloaded plugin "Satellites"
+[    60.079][INFO] Unloaded plugin "Oculars"
+[    60.079][INFO] Unloaded plugin "Novae"
+[    60.079][INFO] Unloaded plugin "MeteorShowers"
+[    60.084][INFO] Unloaded plugin "Exoplanets"
+[    60.095][INFO] Downloaded 1 files (0 kbytes) in a session of 59.471 sec (average of 0 kB/s + 0 files from cache (0 kB)).
+[    60.137][INFO] LandscapeMgr: Clearing cache of 0 landscapes totalling about  0 MB.

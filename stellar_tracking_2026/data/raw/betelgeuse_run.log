@@ -1,0 +1,365 @@
+[     0.143][WARN] Could not find the Qt platform plugin "wayland" in ""
+[     0.457][INFO] StelFileMgr found install location "/tmp/.mount_StellaFBvnkN/usr/bin/../share/stellarium"
+[     0.460][INFO]  -------------------------------------------------------------
+[     0.460][INFO] [ This is Stellarium 26.3 (v26.3.0) - https://stellarium.org/ ]
+[     0.460][INFO] [ Copyright (C) 2000-2026 Stellarium Developers               ]
+[     0.460][INFO]  -------------------------------------------------------------
+[     0.460][INFO] 2026-11-26T17:22:18
+[     0.460][INFO] Operating System: Fedora Linux 44 (KDE Plasma Desktop Edition)
+[     0.460][INFO] Platform: xcb
+[     0.460][INFO] Compiled using GNU 11.4.0
+[     0.460][INFO] Qt runtime version: 6.2.4
+[     0.460][INFO] Qt compilation version: 6.2.4
+[     0.460][INFO] Build ABI: x86_64-little_endian-lp64
+[     0.460][INFO] Addressing mode: 64-bit
+[     0.460][INFO] CPU architecture: x86_64
+[     0.460][INFO] CPU name: AMD Ryzen 9 9950X 16-Core Processor
+[     0.460][INFO] CPU maximum speed: 5756 MHz
+[     0.460][INFO] CPU logical cores: 32
+[     0.460][INFO] Total physical memory: 31174 MB
+[     0.460][INFO] Total virtual memory: 39366 MB
+[     0.460][INFO] Writing log file to: /tmp/stellarium_tracking_run/log.txt
+[     0.460][INFO] File search paths:
+[     0.460][INFO] - [0]: /tmp/stellarium_tracking_run
+[     0.460][INFO] - [1]: /tmp/.mount_StellaFBvnkN/usr/bin/../share/stellarium
+[     0.484][INFO] Config file: /tmp/stellarium_tracking_run/config.ini
+[     0.490][INFO] OpenGL module type: desktop OpenGL
+[     0.490][WARN] Warning: Setting a new default format with a different version or profile after the global shared context is created may cause issues with context sharing.
+[     0.568][INFO] System language (ISO 639 / ISO 3166): en_IN
+[     0.655][INFO] OpenGL module type: desktop OpenGL
+[     0.712][INFO] OpenGL supported version:  "4.6 (Core Profile) Mesa 26.2.3"
+[     0.712][INFO] Current Format:  QSurfaceFormat(version 4.6, options QFlags<QSurfaceFormat::FormatOption>(), depthBufferSize 24, redBufferSize 8, greenBufferSize 8, blueBufferSize 8, alphaBufferSize 0, stencilBufferSize 8, samples 0, swapBehavior QSurfaceFormat::DefaultSwapBehavior, swapInterval 1, colorSpace QColorSpace(), profile  QSurfaceFormat::CoreProfile)
+[     0.712][INFO] Initializing StelMainView
+[     0.712][INFO] Luminance textures are not supported
+[     0.714][INFO] Running in High Graphics Mode
+[     0.714][INFO] Maximum texture anisotropy: 16
+[     0.714][INFO] Maximum 2D texture size: 16384
+[     0.723][INFO] Detected: OpenGL 4.6
+[     0.723][INFO] Driver version string: 4.6 (Core Profile) Mesa 26.2.3
+[     0.723][INFO] GL vendor: AMD
+[     0.723][INFO] GL renderer: AMD Ryzen 9 9950X 16-Core Processor (radeonsi, raphael_mendocino, ACO, DRM 3.64, 7.2.7-200.fc44.x86_64)
+[     0.723][INFO] GL Shading Language version: 4.60
+[     0.723][INFO] Mesa version number detected: 26.2
+[     0.723][INFO] Mesa version is fine, we should not see a graphics problem.
+[     0.723][INFO] GLSL Version Number detected: 4.6
+[     0.723][INFO] GLSL version is fine, we should not see a graphics problem.
+[     0.732][INFO] Vertex Array Objects are supported
+[     0.732][INFO] Initial high-DPI scaling factor: 1
+[     0.816][INFO] Application language: en_IN
+[     0.819][INFO] Sky language: en_IN
+[     0.825][INFO] Planetary features language: en_IN
+[     0.826][INFO] Scripts language: en_IN
+[     0.828][WARN] Empty translation file for language  "en_IN" in section "stellarium-skycultures-descriptions"
+[     0.828][INFO] Sky culture description language: en_IN
+[     0.852][INFO] Cache directory: /home/ronit/.cache/stellarium/stellarium
+[     1.183][INFO] Loaded 252 countries
+[     1.184][INFO] Loaded 193 regions
+[     1.347][WARN] nmea: No known GPS device found.
+[     1.374][WARN] No valid QPositionInfoSource. Old IP queries should still work.
+[     1.400][INFO] Loading Solar System data (1: planets and moons) ...
+[     1.405][INFO] Loading from: /tmp/.mount_StellaFBvnkN/usr/bin/../share/stellarium/data/ssystem_major.ini
+[     2.132][INFO] Loaded 83 Solar System bodies from  /tmp/.mount_StellaFBvnkN/usr/bin/../share/stellarium/data/ssystem_major.ini
+[     2.132][INFO] Solar System now has 83 entries.
+[     2.133][INFO] Loading Solar System data (2: minor bodies) ...
+[     2.133][INFO] Loading from: /tmp/.mount_StellaFBvnkN/usr/bin/../share/stellarium/data/ssystem_minor.ini
+[     2.149][WARN] Minor body  (152637) has incomplete data (missing iau_designation or minor_planet_number) in /tmp/.mount_StellaFBvnkN/usr/bin/../share/stellarium/data/ssystem_minor.ini section 152637(152637)
+[     2.149][WARN] Minor body  (66146) has incomplete data (missing iau_designation or minor_planet_number) in /tmp/.mount_StellaFBvnkN/usr/bin/../share/stellarium/data/ssystem_minor.ini section 66146(66146)
+[     2.169][WARN] minor body  "(66146)" has no IAU code in section  "66146(66146)"
+[     2.175][INFO] libpng warning: iCCP: profile 'icc': 'GRAY': Gray color space not permitted on RGB PNG
+[     2.191][WARN] minor body  "(152637)" has no IAU code in section  "152637(152637)"
+[     2.194][INFO] Loaded 477 Solar System bodies from  /tmp/.mount_StellaFBvnkN/usr/bin/../share/stellarium/data/ssystem_minor.ini
+[     2.194][INFO] Solar System now has 560 entries.
+[     2.195][INFO] File ssystem_minor.ini is loaded successfully...
+[     2.203][INFO] ExtendedElements: loaded epoch tables for 4 asteroids from "/tmp/.mount_StellaFBvnkN/usr/bin/../share/stellarium/data/asteroid_elements.json" ( 0 not matched in ssystem_minor.ini)
+[     2.205][INFO] SolarSystem: We have configured 0 threads (plus main thread) for computePositions().
+[     2.278][INFO] libpng warning: iCCP: profile 'ICC profile': 'RGB ': RGB color space not permitted on grayscale PNG
+[     2.296][WARN] Could not find the starsConfig.json file: will copy the default one.
+[     2.299][INFO] Loading star data ...
+[     2.306][INFO] Loading star catalog: /tmp/.mount_StellaFBvnkN/usr/bin/../share/stellarium/stars/hip_gaia3/stars_0_0v0_21.cat - 0_0v0_21; 5046 entries
+[     2.312][INFO] Loading star catalog: /tmp/.mount_StellaFBvnkN/usr/bin/../share/stellarium/stars/hip_gaia3/stars_1_0v0_16.cat - 1_0v0_16; 21612 entries
+[     2.317][INFO] Loading star catalog: /tmp/.mount_StellaFBvnkN/usr/bin/../share/stellarium/stars/hip_gaia3/stars_2_0v0_17.cat - 2_0v0_17; 141738 entries
+[     2.321][INFO] Loading star catalog: /tmp/.mount_StellaFBvnkN/usr/bin/../share/stellarium/stars/hip_gaia3/stars_3_0v0_10.cat - 3_0v0_10; 418129 entries
+[     5.127][INFO] Finished loading star catalogue data, max_geodesic_level: 3
+[     5.127][INFO] Loading scientific star designations from /tmp/.mount_StellaFBvnkN/usr/bin/../share/stellarium/stars/hip_gaia3/name.fab
+[     5.131][INFO] Loaded 5060 / 5060 scientific designations
+[     5.131][INFO] Loading scientific star designations from /tmp/.mount_StellaFBvnkN/usr/bin/../share/stellarium/stars/hip_gaia3/extra_name.fab
+[     5.149][INFO] Loaded 26200 / 26200 scientific designations
+[     5.150][INFO] Loading variable stars data from /tmp/.mount_StellaFBvnkN/usr/bin/../share/stellarium/stars/hip_gaia3/gcvs.cat
+[     5.154][INFO] [...] GCVS 5.1-20260720
+[     5.283][INFO] Loaded 49992 / 49992 variable stars
+[     5.283][INFO] Loading double stars from /tmp/.mount_StellaFBvnkN/usr/bin/../share/stellarium/stars/hip_gaia3/wds_hip_part.dat
+[     5.320][INFO] Loaded 22992 / 22992 double stars
+[     5.320][INFO] Loading cross-identification data from /tmp/.mount_StellaFBvnkN/usr/bin/../share/stellarium/stars/hip_gaia3/cross-id.cat
+[     5.475][INFO] Loaded 327097 / 327097 cross-identification data records for stars
+[     5.475][INFO] Loading orbital parameters data for binary system from /tmp/.mount_StellaFBvnkN/usr/bin/../share/stellarium/stars/hip_gaia3/binary_orbitparam.dat
+[     5.475][INFO] Loaded 15 / 15 orbital parameters data for binary system
+[     5.507][INFO] Lists of stars: 118205 HIP stars, 22992 are binaries, 6885 variable (640 Algol-type, 216 Cepheids), 316 Carbon stars, 159 Barium stars, and 220 have PM>1000mas/yr.
+[     5.733][WARN] StelCore: Invalid timezone name: ""  -- not setting timezone.
+[     5.733][INFO] navigation/preset_sky_time is a double - treating as jday: 2451514.25001
+[     5.761][INFO] Loading nomenclature for Solar system bodies ...
+[     5.839][INFO] Loaded 16085 / 16121 items of planetary surface nomenclature
+[     5.839][INFO] Cannot find these planetary objects to assign nomenclature items: Arrokoth, Dactyl, Didymos, Dimorphos, Dinkinesh, Donaldjohanson
+[     5.852][INFO] Loading DSO data ...
+[     5.983][INFO] [...] Stellarium DSO Catalog, version 3.23 (standard edition)
+[     6.118][INFO] Loaded 94899 DSO records
+[     6.119][INFO] Loading DSO name data ...
+[     6.158][INFO] Loaded 1362 / 1389 DSO name records successfully
+[     6.158][WARN] No position data for 27 objects: PGC 2798, PGC 2907, PGC 23521, PGC 28759, PGC 29167, PGC 34658, PGC 42102, PGC 44750, PGC 54559, PGC 59117, PGC 59858, PGC 59953, PGC 69018, PGC 69877, PGC 73957, PGC 95597, PGC 100170, PGC 100170, PGC 119230, PGC 1000714, PGC 1436754, PGC 1694462, PGC 2822840, PGC 2826829, PGC 3098124, SNRG 194.7+00.4, SNRG 201.1+08.3
+[     6.158][INFO] Loading DSO outline data ...
+[     6.165][INFO] Loaded 100 DSO outline records successfully
+[     6.165][INFO] Loading DSO discovery data ...
+[     6.169][INFO] Loaded 183 / 183 DSO discovery records successfully
+[     6.221][INFO] Text to Speech requires Qt6.4 or higher
+[     6.230][INFO] LandscapeMgr: initialized Cache for 100 MB.
+[     6.273][INFO] Lightweight atmosphere mesh loaded:  48269 vertices, 272880 indices
+[     6.440][INFO] Loading star names from /tmp/.mount_StellaFBvnkN/usr/bin/../share/stellarium/skycultures/common_star_names.fab
+[     6.442][INFO] Loaded 411 / 411 common star names
+[     6.458][INFO] Loaded 88 / 88 constellation records successfully for culture modern
+[     6.460][INFO] Loading constellation boundary data ... 
+[     6.461][INFO] Loaded 781 constellation boundary segments
+[     6.472][WARN] Possible error in asterism "TA4": can't find star Gaia DR3 1233876351043694464... skipping asterism, please install more star catalogs
+[     6.472][WARN] Possible error in asterism "TA6": can't find star Gaia DR3 2569872520258433152... skipping asterism, please install more star catalogs
+[     6.472][WARN] Possible error in asterism "TA9": can't find star Gaia DR3 3530241707454156544... skipping asterism, please install more star catalogs
+[     6.472][WARN] Possible error in asterism "TA12": can't find star Gaia DR3 4472807013960674944... skipping asterism, please install more star catalogs
+[     6.472][INFO] Loaded 88 / 92 asterism records successfully for culture modern
+[     6.702][INFO] Initializing basic GL shaders... 
+[     6.703][INFO] Creating GUI ...
+[     7.101][INFO] Loading style file: :/graphicGui/normalStyle.css
+[     7.167][INFO] Loaded plugin "Exoplanets"
+[     7.179][INFO] [Exoplanets] exoplanets.json does not exist - copying default catalog to /tmp/stellarium_tracking_run/modules/Exoplanets/exoplanets.json
+[     7.187][INFO] [Exoplanets] loading catalog file: /tmp/stellarium_tracking_run/modules/Exoplanets/exoplanets.json
+[     7.748][INFO] Got location "Delhi, Delhi, India (28.652, 77.2315; Asia/Kolkata)" for IP "43.249.54.234"
+[     7.802][INFO] Loaded plugin "MeteorShowers"
+[     7.826][INFO] [MeteorShowersMgr] Loading catalog file: /tmp/stellarium_tracking_run/modules/MeteorShowers/MeteorShowers.json
+[     7.826][INFO] [MeteorShowersMgr] Trying to restore the default catalog to "/tmp/stellarium_tracking_run/modules/MeteorShowers/MeteorShowers.json"
+[     7.826][INFO] [MeteorShowersMgr] The default catalog was copied!
+[     7.828][INFO] [MeteorShowersMgr] Version of the format of the catalog: 2
+[     7.830][INFO] Loaded plugin "Novae"
+[     7.830][INFO] [Novae] novae.json does not exist - copying default file to /tmp/stellarium_tracking_run/modules/Novae/novae.json
+[     7.830][INFO] [Novae] Loading catalog file: /tmp/stellarium_tracking_run/modules/Novae/novae.json
+[     7.844][INFO] Loaded plugin "Oculars"
+[     7.848][WARN] Oculars::validateAndLoadIniFile() copied default_ocular.ini to  "/tmp/stellarium_tracking_run/modules/Oculars/ocular.ini"
+[     7.945][INFO] Loaded plugin "Satellites"
+[     8.024][INFO] [Satellites] satellites.json does not exist - copying default file to  /tmp/stellarium_tracking_run/modules/Satellites/satellites.json
+[     8.025][INFO] [Satellites] loading catalogue file: /tmp/stellarium_tracking_run/modules/Satellites/satellites.json
+[     8.038][WARN] Satellite has invalid orbit: "ODIN" "26702"
+[     8.041][WARN] Satellite has invalid orbit: "SAR Lupe 5" "33244"
+[     8.048][WARN] Satellite has invalid orbit: "SNAP-3 ALICE" "40970"
+[     8.048][WARN] Satellite has invalid orbit: "SNAP-3 EDDIE" "40972"
+[     8.053][WARN] Satellite has invalid orbit: "D-STAR ONE (SPARROW)" "43881"
+[     8.057][WARN] Satellite has invalid orbit: "STARLINK-2342" "47883"
+[     8.057][WARN] Satellite has invalid orbit: "LEMUR-2-SPECIAL-K" "48273"
+[     8.058][WARN] Satellite has invalid orbit: "FARADAY_PHOENIX" "48924"
+[     8.059][WARN] Satellite has invalid orbit: "CUTE" "49263"
+[     8.061][WARN] Satellite has invalid orbit: "JILIN-1 GAOFEN 3D27" "52444"
+[     8.061][WARN] Satellite has invalid orbit: "JILIN-1 GAOFEN 3D28" "52445"
+[     8.061][WARN] Satellite has invalid orbit: "COSMOS 2558" "53323"
+[     8.061][WARN] Satellite has invalid orbit: "DONGPO 02" "53452"
+[     8.061][WARN] Satellite has invalid orbit: "DONGPO 01" "53453"
+[     8.062][WARN] Satellite has invalid orbit: "2022-167F" "54687"
+[     8.064][WARN] Satellite has invalid orbit: "BRO-9" "56185"
+[     8.064][WARN] Satellite has invalid orbit: "TOMORROW-R2" "56962"
+[     8.067][WARN] Satellite has invalid orbit: "FLOCK 4BE-26" "60484"
+[     8.067][WARN] Satellite has invalid orbit: "FLOCK 4BE-30" "60499"
+[     8.067][WARN] Satellite has invalid orbit: "TRANSPORTER-11 OBJECT BF" "60521"
+[     8.067][WARN] Satellite has invalid orbit: "HYPERVIEW 1G (RS66S)" "61772"
+[     8.068][WARN] Satellite has invalid orbit: "CORAL" "67684"
+[     8.068][WARN] Satellite has invalid orbit: "STARLINK-37691" "69205"
+[     8.069][WARN] Satellite has invalid orbit: "STARLINK-37558" "69239"
+[     8.069][WARN] Satellite has invalid orbit: "STARLINK-37735" "69243"
+[     8.069][WARN] Satellite has invalid orbit: "STARLINK-37412" "69248"
+[     8.069][WARN] Satellite has invalid orbit: "STARLINK-37398" "69249"
+[     8.069][WARN] Satellite has invalid orbit: "STARLINK-37517" "69254"
+[     8.069][WARN] Satellite has invalid orbit: "STARLINK-37378" "69255"
+[     8.069][WARN] Satellite has invalid orbit: "STARLINK-37396" "69256"
+[     8.069][WARN] Satellite has invalid orbit: "STARLINK-37435" "69265"
+[     8.069][WARN] Satellite has invalid orbit: "STARLINK-37651" "69353"
+[     8.069][WARN] Satellite has invalid orbit: "STARLINK-37652" "69354"
+[     8.069][WARN] Satellite has invalid orbit: "STARLINK-37593" "69355"
+[     8.069][WARN] Satellite has invalid orbit: "STARLINK-37598" "69357"
+[     8.069][WARN] Satellite has invalid orbit: "STARLINK-37602" "69358"
+[     8.069][WARN] Satellite has invalid orbit: "STARLINK-37600" "69359"
+[     8.069][WARN] Satellite has invalid orbit: "STARLINK-37599" "69360"
+[     8.069][WARN] Satellite has invalid orbit: "STARLINK-37039" "69361"
+[     8.069][WARN] Satellite has invalid orbit: "STARLINK-37040" "69362"
+[     8.069][WARN] Satellite has invalid orbit: "STARLINK-37436" "69365"
+[     8.069][WARN] Satellite has invalid orbit: "STARLINK-37581" "69366"
+[     8.069][WARN] Satellite has invalid orbit: "STARLINK-37683" "69367"
+[     8.069][WARN] Satellite has invalid orbit: "STARLINK-37687" "69368"
+[     8.069][WARN] Satellite has invalid orbit: "STARLINK-37631" "69369"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37673" "69370"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37685" "69373"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37632" "69374"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37454" "69375"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37485" "69376"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37439" "69377"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37376" "69378"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37383" "69379"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37411" "69380"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37427" "69381"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37537" "69420"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37585" "69421"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37573" "69422"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37820" "69423"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37822" "69424"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37836" "69425"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37834" "69428"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37555" "69431"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37870" "69432"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37815" "69434"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37800" "69436"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37783" "69438"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37771" "69439"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37629" "69443"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37522" "69446"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37640" "69447"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37643" "69449"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37601" "69450"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37577" "69452"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37500" "69453"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37575" "69454"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37642" "69455"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37563" "69457"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37384" "69460"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37707" "69461"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37526" "69463"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37574" "69464"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37583" "69466"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37546" "69467"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37708" "69469"
+[     8.070][WARN] Satellite has invalid orbit: "STARLINK-37686" "69470"
+[     8.072][WARN] Satellite has invalid orbit: "UNKNOWN" "84188"
+[     8.072][WARN] Satellite has invalid orbit: "UNKNOWN" "87725"
+[     8.080][INFO] Loaded plugin "SolarSystemEditor"
+[     8.084][INFO] Trying to copy ssystem_minor.ini to "/tmp/stellarium_tracking_run/data/ssystem_minor.ini"
+[     9.221][INFO] Loaded 895910 discovery circumstances records for minor planets...
+[     9.224][INFO] Loaded 2071 discovery circumstances records for comets...
+[     9.253][INFO] OpenGL viewport size: 1024 x 768
+[     9.253][INFO] Creating scene FBO with size 1024x768
+[    22.790][WARN] [Satellites] FAILED to download "https://celestrak.org/NORAD/elements/gp.php?GROUP=starlink&FORMAT=CSV". Error QNetworkReply::ContentAccessDenied: "Error transferring https://celestrak.org/NORAD/elements/gp.php?GROUP=starlink&FORMAT=CSV - server replied: "
+[    23.818][WARN] [Satellites] FAILED to download "https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=CSV". Error QNetworkReply::ContentAccessDenied: "Error transferring https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=CSV - server replied: "
+[    24.179][WARN] [Satellites] "54687" "2022-167F" has invalid orbit and will be removed.
+[    24.183][WARN] [Satellites] "56185" "BRO-9" has invalid orbit and will be removed.
+[    24.183][WARN] [Satellites] "67684" "CORAL" has invalid orbit and will be removed.
+[    24.184][WARN] [Satellites] "53323" "COSMOS 2558" has invalid orbit and will be removed.
+[    24.184][WARN] [Satellites] "49263" "CUTE" has invalid orbit and will be removed.
+[    24.185][WARN] [Satellites] "43881" "D-STAR ONE (SPARROW)" has invalid orbit and will be removed.
+[    24.185][WARN] [Satellites] "53453" "DONGPO 01" has invalid orbit and will be removed.
+[    24.185][WARN] [Satellites] "53452" "DONGPO 02" has invalid orbit and will be removed.
+[    24.187][WARN] [Satellites] "48924" "FARADAY_PHOENIX" has invalid orbit and will be removed.
+[    24.187][WARN] [Satellites] "60484" "FLOCK 4BE-26" has invalid orbit and will be removed.
+[    24.187][WARN] [Satellites] "60499" "FLOCK 4BE-30" has invalid orbit and will be removed.
+[    24.191][WARN] [Satellites] "61772" "HYPERVIEW 1G (RS66S)" has invalid orbit and will be removed.
+[    24.195][WARN] [Satellites] "52444" "JILIN-1 GAOFEN 3D27" has invalid orbit and will be removed.
+[    24.195][WARN] [Satellites] "52445" "JILIN-1 GAOFEN 3D28" has invalid orbit and will be removed.
+[    24.195][WARN] [Satellites] "48273" "LEMUR-2-SPECIAL-K" has invalid orbit and will be removed.
+[    24.198][WARN] [Satellites] "26702" "ODIN" has invalid orbit and will be removed.
+[    24.207][WARN] [Satellites] "33244" "SAR Lupe 5" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "40970" "SNAP-3 ALICE" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "40972" "SNAP-3 EDDIE" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "47883" "STARLINK-2342" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69361" "STARLINK-37039" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69362" "STARLINK-37040" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69378" "STARLINK-37376" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69255" "STARLINK-37378" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69379" "STARLINK-37383" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69460" "STARLINK-37384" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69256" "STARLINK-37396" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69249" "STARLINK-37398" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69380" "STARLINK-37411" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69248" "STARLINK-37412" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69381" "STARLINK-37427" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69265" "STARLINK-37435" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69365" "STARLINK-37436" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69377" "STARLINK-37439" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69375" "STARLINK-37454" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69376" "STARLINK-37485" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69453" "STARLINK-37500" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69254" "STARLINK-37517" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69446" "STARLINK-37522" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69463" "STARLINK-37526" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69420" "STARLINK-37537" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69467" "STARLINK-37546" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69431" "STARLINK-37555" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69239" "STARLINK-37558" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69457" "STARLINK-37563" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69422" "STARLINK-37573" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69464" "STARLINK-37574" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69454" "STARLINK-37575" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69452" "STARLINK-37577" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69366" "STARLINK-37581" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69466" "STARLINK-37583" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69421" "STARLINK-37585" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69355" "STARLINK-37593" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69357" "STARLINK-37598" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69360" "STARLINK-37599" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69359" "STARLINK-37600" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69450" "STARLINK-37601" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69358" "STARLINK-37602" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69443" "STARLINK-37629" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69369" "STARLINK-37631" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69374" "STARLINK-37632" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69447" "STARLINK-37640" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69455" "STARLINK-37642" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69449" "STARLINK-37643" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69353" "STARLINK-37651" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69354" "STARLINK-37652" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69370" "STARLINK-37673" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69367" "STARLINK-37683" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69373" "STARLINK-37685" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69470" "STARLINK-37686" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69368" "STARLINK-37687" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69205" "STARLINK-37691" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69461" "STARLINK-37707" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69469" "STARLINK-37708" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69243" "STARLINK-37735" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69439" "STARLINK-37771" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69438" "STARLINK-37783" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69436" "STARLINK-37800" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69434" "STARLINK-37815" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69423" "STARLINK-37820" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69424" "STARLINK-37822" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69428" "STARLINK-37834" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69425" "STARLINK-37836" has invalid orbit and will be removed.
+[    24.210][WARN] [Satellites] "69432" "STARLINK-37870" has invalid orbit and will be removed.
+[    24.212][WARN] [Satellites] "56962" "TOMORROW-R2" has invalid orbit and will be removed.
+[    24.212][WARN] [Satellites] "60521" "TRANSPORTER-11 OBJECT BF" has invalid orbit and will be removed.
+[    24.214][WARN] [Satellites] "84188" "UNKNOWN" has invalid orbit and will be removed.
+[    24.215][WARN] [Satellites] "87725" "UNKNOWN" has invalid orbit and will be removed.
+[    24.220][WARN] [Satellites] purging objects that were not updated...
+[    24.262][WARN] Satellite has invalid orbit: "COSMOS 1743" "16719"
+[    24.263][WARN] Satellite has invalid orbit: "GLOBAL-4" "44499"
+[    24.263][WARN] Satellite has invalid orbit: "HORS 4 (RS82S)" "61754"
+[    24.263][WARN] Satellite has invalid orbit: "KNACKSAT-2" "67683"
+[    24.263][WARN] Satellite has invalid orbit: "RAVAN" "41849"
+[    24.263][WARN] Satellite has invalid orbit: "SZ-21 MODULE" "66515"
+[    24.304][WARN] Satellite has invalid orbit: "SAMSAT-IONOSPHERE (RS75S)" "61784"
+[    24.507][WARN] Dubious result: Landscape  "Guereins"  not calibrated. Opacity test represents mathematical horizon only.
+[    30.651][WARN] Satellite has invalid orbit: "GXIBA-1" "67685"
+[    31.827][WARN] Satellite has invalid orbit: "ISON 62200" "90112"
+[    36.251][WARN] Satellite has invalid orbit: "JILIN-1 GAOFEN 3F" "46458"
+[    39.107][WARN] Satellite has invalid orbit: "HAWK-3C" "48948"
+[    39.891][WARN] Satellite has invalid orbit: "HAWK-3B" "48931"
+[    40.731][WARN] Satellite has invalid orbit: "HAWK-3A" "48957"
+[    45.155][WARN] Satellite has invalid orbit: "QIANFAN-13" "60391"
+[    45.548][WARN] Satellite has invalid orbit: "QIANFAN-15" "60393"
+[    45.548][WARN] Satellite has invalid orbit: "QIANFAN-10" "60388"
+[    45.771][WARN] Satellite has invalid orbit: "QIANFAN-4" "60382"
+[    45.940][WARN] Satellite has invalid orbit: "QIANFAN-3" "60381"
+[    46.779][WARN] Satellite has invalid orbit: "CZ-2D R/B" "28738"
+[    47.562][WARN] Satellite has invalid orbit: "ISAT" "43879"
+[    50.363][WARN] Satellite has invalid orbit: "FLOCK 4BE-2" "60511"
+[    51.203][WARN] Satellite has invalid orbit: "RTU MIREA 1 (RS51S)" "61785"
+[    56.410][WARN] Satellite has invalid orbit: "MESAT1" "60209"
+[    58.035][WARN] Satellite has invalid orbit: "CatSat" "60246"
+[    58.875][WARN] Satellite has invalid orbit: "STARLINK-4410" "53204"
+[    60.438][WARN] "script error: 'Generic'  @ line undefined: Error: Interrupted"
+[    60.438][WARN] Error name: "Error" message "Interrupted" fileName "undefined" lineNumber "undefined" stack ""
+[    60.615][INFO] Unloaded plugin "SolarSystemEditor"
+[    60.622][INFO] Unloaded plugin "Satellites"
+[    60.624][INFO] Unloaded plugin "Oculars"
+[    60.624][INFO] Unloaded plugin "Novae"
+[    60.625][INFO] Unloaded plugin "MeteorShowers"
+[    60.631][INFO] Unloaded plugin "Exoplanets"
+[    60.643][INFO] Downloaded 1 files (0 kbytes) in a session of 60.037 sec (average of 0 kB/s + 0 files from cache (0 kB)).
+[    60.685][INFO] LandscapeMgr: Clearing cache of 0 landscapes totalling about  0 MB.

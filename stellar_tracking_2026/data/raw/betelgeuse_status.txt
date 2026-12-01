@@ -1,0 +1,10 @@
+STATUS: OK
+Object: Betelgeuse (HIP 27989)
+Rows: 246
+Expected rows: 246
+Location: Delhi, Delhi, India
+Latitude_deg: 28.652000427246094
+Longitude_deg: 77.23149871826172
+Elevation_m: 216
+Timezone: Asia/Kolkata
+Planet: Earth

@@ -1,0 +1,281 @@
+/*
+ * Mirach (Beta Andromedae) - apparent horizontal positions during 2026
+ * --------------------------------------------------------------------
+ * Observer : Delhi, India (28.652 N, 77.2315 E, 216 m), Asia/Kolkata (UTC+05:30)
+ * Planet   : Earth
+ * Dates    : 2026-01-01, +3 days ... 2026-12-30, plus 2026-12-31 (123 dates)
+ * Times    : 20:00:00 and 22:00:00 local time (Asia/Kolkata)
+ * Output   : mirach_raw_2026.csv  (246 rows: 123 dates x 2 times)
+ *
+ * Method
+ * ------
+ * Each observation instant is converted to an absolute Julian Day (UTC) with
+ * the standard Gregorian JD formula.  The simulation clock is frozen
+ * (setTimeRate(0)), the JD is applied with core.setJDay(), and a short
+ * core.wait() lets Stellarium rebuild its coordinate-transform matrices
+ * before core.getObjectInfo() is called.  Without that frame update the
+ * altitude/azimuth are computed with the previous frame's sky orientation.
+ *
+ * Azimuth convention returned by Stellarium: N = 0 deg, E = 90 deg,
+ * S = 180 deg, W = 270 deg.  Altitude is the apparent (refracted) altitude.
+ */
+
+var OBJECT_NAME   = "Mirach";
+var EXPECTED_HIP  = "HIP 5447";
+var EXPECTED_RA   = 17.439170;   // J2000 degrees, for identity check
+var EXPECTED_DEC  = 35.623043;   // J2000 degrees, for identity check
+var OUTPUT_RAW    = "mirach_raw_2026.csv";
+var OUTPUT_META   = "mirach_metadata.txt";
+var OUTPUT_STATUS = "mirach_status.txt";
+
+var LATITUDE_DEG  = 28.652;
+var LONGITUDE_DEG = 77.2315;
+var ELEVATION_M   = 216;
+var TIMEZONE      = "Asia/Kolkata";
+var UTC_OFFSET_H  = 5.5;          // Asia/Kolkata has no DST
+var LOCATION_NAME = "Delhi, Delhi, India";
+
+var START_YEAR = 2026;
+var START_MONTH = 1;
+var START_DAY = 1;
+var REGULAR_DATES = 122;          // 2026-01-01 .. 2026-12-30 every 3 days
+var INTERVAL_DAYS = 3;
+var FINAL_YEAR = 2026;
+var FINAL_MONTH = 12;
+var FINAL_DAY = 31;
+
+var OBS_TIMES = [
+    { label: "20:00:00", utcHours: 20.0 - UTC_OFFSET_H },
+    { label: "22:00:00", utcHours: 22.0 - UTC_OFFSET_H }
+];
+
+var fatal = false;
+var errorMessage = "";
+var rowCount = 0;
+
+function pad2(n) {
+    return (n < 10 ? "0" : "") + n;
+}
+
+function isoDate(y, m, d) {
+    return y + "-" + pad2(m) + "-" + pad2(d);
+}
+
+function isLeapYear(y) {
+    return ((y % 4 === 0) && (y % 100 !== 0)) || (y % 400 === 0);
+}
+
+function daysInMonth(y, m) {
+    var lengths = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    if (m === 2 && isLeapYear(y)) {
+        return 29;
+    }
+    return lengths[m - 1];
+}
+
+/*
+ * Gregorian calendar date + UTC decimal hour -> Julian Day.
+ * Verified against Stellarium's own local-time conversion:
+ *   2026-01-01 20:00 IST -> JD 2461042.104166667
+ */
+function julianDay(y, m, d, utcHours) {
+    var yy = y;
+    var mm = m;
+    if (mm <= 2) {
+        yy = yy - 1;
+        mm = mm + 12;
+    }
+    var A = Math.floor(yy / 100);
+    var B = 2 - A + Math.floor(A / 4);
+    return Math.floor(365.25 * (yy + 4716)) +
+           Math.floor(30.6001 * (mm + 1)) +
+           d + B - 1524.5 + utcHours / 24.0;
+}
+
+function fmt(value) {
+    return Number(value).toFixed(6);
+}
+
+function boolText(value) {
+    return (value === true || value === "true" || value === 1) ? "true" : "false";
+}
+
+function fail(message) {
+    fatal = true;
+    errorMessage = message;
+    core.output("# FATAL: " + message);
+}
+
+function processDate(y, m, d) {
+    if (fatal) {
+        return;
+    }
+
+    var dateText = isoDate(y, m, d);
+
+    for (var t = 0; t < OBS_TIMES.length; t++) {
+        if (fatal) {
+            return;
+        }
+
+        var timeText = OBS_TIMES[t].label;
+        var jd = julianDay(y, m, d, OBS_TIMES[t].utcHours);
+
+        core.setJDay(jd);
+        core.wait(0.20);   // allow one or more frames to rebuild transforms
+
+        var info = core.getObjectInfo(OBJECT_NAME);
+
+        if (!info || !info["found"]) {
+            fail("Object not found: " + OBJECT_NAME + " at " + dateText + " " + timeText);
+            return;
+        }
+
+        var resolvedName = String(info["name"]);
+        var objectType = String(info["type"]);
+        var ra = Number(info["raJ2000"]);
+        var dec = Number(info["decJ2000"]);
+
+        if (resolvedName !== EXPECTED_HIP) {
+            fail("Identity mismatch: '" + OBJECT_NAME + "' resolved to '" +
+                 resolvedName + "' (expected " + EXPECTED_HIP + ")");
+            return;
+        }
+        if (objectType !== "Star") {
+            fail("Object type mismatch: '" + OBJECT_NAME + "' has type '" +
+                 objectType + "' (expected Star)");
+            return;
+        }
+        if (Math.abs(ra - EXPECTED_RA) > 0.5 || Math.abs(dec - EXPECTED_DEC) > 0.5) {
+            fail("Coordinates do not match " + EXPECTED_HIP + ": RA=" + ra + " Dec=" + dec);
+            return;
+        }
+
+        var altitude = Number(info["altitude"]);
+        var azimuth = Number(info["azimuth"]);
+        var altGeom = Number(info["altitude-geometric"]);
+        var azGeom = Number(info["azimuth-geometric"]);
+
+        if (isNaN(altitude) || isNaN(azimuth)) {
+            fail("Non-numeric altitude/azimuth at " + dateText + " " + timeText);
+            return;
+        }
+
+        core.output(
+            dateText + "," +
+            timeText + "," +
+            jd.toFixed(9) + "," +
+            resolvedName + "," +
+            fmt(ra) + "," +
+            fmt(dec) + "," +
+            fmt(altitude) + "," +
+            fmt(azimuth) + "," +
+            fmt(altGeom) + "," +
+            fmt(azGeom) + "," +
+            boolText(info["above-horizon"])
+        );
+        rowCount = rowCount + 1;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Start                                                              */
+/* ------------------------------------------------------------------ */
+
+core.resetOutput();
+core.setTimeRate(0);
+core.setObserverLocation(LONGITUDE_DEG, LATITUDE_DEG, ELEVATION_M, 0,
+                         LOCATION_NAME, "Earth");
+core.setTimezone(TIMEZONE, 1);
+core.wait(0.80);
+
+var loc = core.getObserverLocationInfo();
+
+if (String(loc["planet"]) !== "Earth") {
+    fail("Observing planet is '" + loc["planet"] + "', expected Earth");
+}
+if (Math.abs(Number(loc["latitude"]) - LATITUDE_DEG) > 0.001 ||
+    Math.abs(Number(loc["longitude"]) - LONGITUDE_DEG) > 0.001) {
+    fail("Observer location did not apply correctly: " +
+         loc["latitude"] + ", " + loc["longitude"]);
+}
+if (String(loc["timezone"]) !== TIMEZONE) {
+    fail("Time zone is '" + loc["timezone"] + "', expected " + TIMEZONE);
+}
+
+/* Metadata file (plain key: value text) */
+core.resetOutput();
+core.output("Object: " + OBJECT_NAME);
+core.output("Resolved_Name: " + EXPECTED_HIP);
+core.output("Object_Type: Star");
+core.output("Constellation: Andromeda (Beta Andromedae)");
+core.output("RAJ2000_deg: " + fmt(EXPECTED_RA));
+core.output("DecJ2000_deg: " + fmt(EXPECTED_DEC));
+core.output("Location: " + String(loc["location"]));
+core.output("Latitude_deg: " + String(loc["latitude"]));
+core.output("Longitude_deg: " + String(loc["longitude"]));
+core.output("Elevation_m: " + String(loc["altitude"]));
+core.output("Timezone: " + String(loc["timezone"]));
+core.output("Planet: " + String(loc["planet"]));
+core.output("UTC_Offset_hours: " + UTC_OFFSET_H);
+core.output("Start_Date: 2026-01-01");
+core.output("End_Date: 2026-12-31");
+core.output("Regular_Interval_Days: " + INTERVAL_DAYS);
+core.output("Observation_Times: 20:00:00, 22:00:00");
+core.output("Expected_Rows: " + (REGULAR_DATES * 2 + 2));
+core.saveOutputAs(OUTPUT_META);
+
+/* CSV output */
+core.resetOutput();
+core.output("Date,Time,JD,Object_Name,RAJ2000_deg,DecJ2000_deg," +
+            "Altitude_deg,Azimuth_deg,Altitude_geometric_deg," +
+            "Azimuth_geometric_deg,Above_Horizon");
+
+var y = START_YEAR;
+var m = START_MONTH;
+var d = START_DAY;
+
+for (var i = 0; i < REGULAR_DATES; i++) {
+    processDate(y, m, d);
+    if (fatal) {
+        break;
+    }
+    for (var k = 0; k < INTERVAL_DAYS; k++) {
+        d = d + 1;
+        if (d > daysInMonth(y, m)) {
+            d = 1;
+            m = m + 1;
+            if (m > 12) {
+                m = 1;
+                y = y + 1;
+            }
+        }
+    }
+}
+
+if (!fatal) {
+    processDate(FINAL_YEAR, FINAL_MONTH, FINAL_DAY);
+}
+
+if (fatal) {
+    core.resetOutput();
+    core.output("FATAL: " + errorMessage);
+    core.output("Rows written before failure: " + rowCount);
+    core.saveOutputAs("mirach_ERROR.txt");
+} else {
+    core.saveOutputAs(OUTPUT_RAW);
+    core.resetOutput();
+    core.output("STATUS: OK");
+    core.output("Object: " + OBJECT_NAME + " (" + EXPECTED_HIP + ")");
+    core.output("Rows: " + rowCount);
+    core.output("Expected rows: " + (REGULAR_DATES * 2 + 2));
+    core.output("Location: " + String(loc["location"]));
+    core.output("Latitude_deg: " + String(loc["latitude"]));
+    core.output("Longitude_deg: " + String(loc["longitude"]));
+    core.output("Elevation_m: " + String(loc["altitude"]));
+    core.output("Timezone: " + String(loc["timezone"]));
+    core.output("Planet: " + String(loc["planet"]));
+    core.saveOutputAs(OUTPUT_STATUS);
+}
+
+core.quitStellarium();

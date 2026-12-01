@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*build_observational_astronomy_report.py
+*observational_astronomy_report_2026.pdf
+*observational_astronomy_report.html
+*seasonal_constellation_visibility_and_celestial_mechanics_report.md
+*solar_analemma_and_seasonal_path_report_delhi_2026.md
+validation/
+*README.md
